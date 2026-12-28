@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEase — Bags for Girls</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <p class="announce">Cash on delivery on every order</p>
+  <header class="topbar">
+    <nav><a href="#products">Shop</a><a href="#about">Our story</a><a href="admin.html">Admin</a></nav>
+    <a class="logo" href="#">ShopEase</a>
+    <button class="cart-pill" id="cart-toggle">Bag <span id="cart-count">0</span></button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>The art of carrying beautifully</h1>
+        <p>Handbags, totes and clutches chosen for women who love quiet elegance.</p>
+        <a class="btn primary" href="#products">Shop the collection</a>
+      </div>
+      <div class="hero-photo"><img src="https://images.unsplash.com/photo-1681747685985-a401c271156c?auto=format&q=80&w=1600&fit=max" srcset="https://images.unsplash.com/photo-1681747685985-a401c271156c?auto=format&q=80&w=900&fit=max 900w, https://images.unsplash.com/photo-1681747685985-a401c271156c?auto=format&q=80&w=1600&fit=max 1600w, https://images.unsplash.com/photo-1681747685985-a401c271156c?auto=format&q=80&w=3840&fit=max 3840w" sizes="(max-width:760px) 100vw, 55vw" alt="Pink handbag on a marble counter"></div>
+    </section>
+    <section class="tiles" id="tiles" aria-label="Shop by category"></section>
+    <section class="shop" id="products">
+      <div class="section-head"><h2>The collection</h2><span id="result-count"></span></div>
+      <div class="toolbar">
+        <div class="chips" id="chips"></div>
+        <div class="filters"><input type="search" id="search" placeholder="Search bags" aria-label="Search bags">
+        <select id="sort" aria-label="Sort bags"><option value="new">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+      </div>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+    <section class="about" id="about">
+      <img src="https://images.unsplash.com/photo-1778996525689-cbbbc33a5185?auto=format&q=80&w=1400&h=1100&fit=crop" alt="Pastel tote bags on a textured wall" loading="lazy">
+      <div><h2>Made for her everyday</h2><p>ShopEase is a student project store. Your order is saved to a Supabase database and the shop admin can see it in the admin panel.</p></div>
+    </section>
+  </main>
+  <footer><span class="logo">ShopEase</span><span>© 2026 ShopEase Student Store</span><span>Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span></footer>
+  <div class="modal-backdrop" id="viewer"><div class="viewer"><div class="view-photo" id="view-photo"></div><div class="view-info"><button class="icon-btn" id="view-close" aria-label="Close">✕</button><span id="view-category"></span><h2 id="view-name"></h2><p id="view-desc"></p><strong id="view-price"></strong><button class="btn primary full" id="view-add">Add to bag</button></div></div></div>
+  <div class="drawer-backdrop" id="backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer"><div class="drawer-head"><h2>Your bag</h2><button class="icon-btn" id="close-cart" aria-label="Close">✕</button></div>
+    <div id="cart-items"></div><div class="cart-bottom"><div class="total-row"><span>Total</span><strong id="cart-total">৳0</strong></div><button class="btn primary full" id="checkout-open">Checkout</button></div>
+  </aside>
+  <div class="modal-backdrop" id="checkout-modal"><div class="modal"><div class="drawer-head"><h2>Place your order</h2><button class="icon-btn" id="checkout-close" aria-label="Close">✕</button></div>
+    <form id="checkout-form"><label>Full name<input name="name" required placeholder="Your name"></label><label>Phone number<input name="phone" required placeholder="01XXXXXXXXX"></label><label>Delivery address<textarea name="address" required placeholder="House, road, area, city"></textarea></label><label>Notes (optional)<input name="notes" placeholder="Any delivery instructions"></label><div class="total-row"><span>Order total</span><strong id="checkout-total">৳0</strong></div><button class="btn primary full" type="submit">Confirm order</button><p class="form-note">Demo checkout. Cash on delivery.</p></form>
+  </div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/config.js"></script><script src="js/products.js"></script><script src="js/app.js"></script>
+</body></html>
